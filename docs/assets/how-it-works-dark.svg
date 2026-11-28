@@ -11,102 +11,99 @@
   order from execute() in src/remove.rs, what comes back from src/removed.rs
   and src/trash.rs, and the ledger from src/stats.rs.
 
-  Drawn 480 px wide with no text under 14 px, so a phone that shows it about
-  320 px wide still shows every word at about 10 px.
+  Drawn 830 px wide (rendered 1660 px at 2x, shown at width="100%" in
+  README.md) with no text under 14 px.
 -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 1675" width="480" height="1675" role="img" aria-labelledby="how-it-works-title how-it-works-desc" xml:space="preserve">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 1225" width="830" height="1225" role="img" aria-labelledby="how-it-works-title how-it-works-desc" xml:space="preserve">
   <title id="how-it-works-title">How residue removes a worktree, and brings it back</title>
   <desc id="how-it-works-desc">Chart, top to bottom. Linked worktrees: any coding agent, or you, adds them with git worktree add; Git lists each one. Who starts residue: scan and explain (you; they never delete), remove (you, after you type yes), the Mac app (you, in its window), and watch, the service, on its own when work landed (its upstream branch is gone and it is unchanged for --grace, 1 hour) or the disk is low (free space under --min-free, 10 percent: worktrees unchanged for --idle, 2 days, go largest first). Then 15 checks in four families. Git's records: identity, locked, operation, private_refs, head and layout, from git worktree list, refs and the Git directory. The files: tracked_changes, untracked, ignored and index_flags, from git status --ignored and ls-files. The directory: nested_repo, mount_point and contents, from one walk that follows no symlinks. Use and time: activity, from processes' open files and working directories, and idle, only with --idle, from the newest change. The verdict is candidate when all passed, keep when one blocked, unknown when one could not finish, or stale when the directory is gone. Keep, unknown and stale stay where they are, each with the check that kept it; scan and explain stop there, with the report. A candidate, for remove or watch, is removed one at a time. Step 1: check again and compare with the plan. Delete, by default and for watch: 2, move it aside under a hidden name and lock it; 3, write its removal record and refs; 4, check again; 5, git worktree remove, never --force. Trash, with --trash, --idle or the Mac app: 2, move it into the trash and lock it; 3, check again; it is kept whole and locked, and frees no disk until it is purged. A failed check, or any change, moves it back to its path, where it stays. A removal record lasts 30 days (--keep-removed): residue restore recreates the worktree at its path, on its branch and HEAD, without its ignored files. A trash entry lasts 7 days (--keep-trash): residue restore puts it back whole, every file in it; after that it is purged into a removal record. residue never deletes a branch, commit or stash. residue stats: a local ledger.jsonl notes every deletion, trash move and restore; it never decides a removal and never leaves the machine.</desc>
-  <rect x="0.5" y="0.5" width="479" height="1674" rx="11.5" fill="#000000" stroke="#262626"/>
+  <rect x="0.5" y="0.5" width="829" height="1224" rx="11.5" fill="#000000" stroke="#262626"/>
   <g font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace">
     <!-- 1. Where linked worktrees come from -->
-    <rect x="20.5" y="20.5" width="439" height="93" rx="8" fill="#0a0a0a" stroke="#2e2e2e"/>
-    <text x="36" y="50.6" font-size="17" font-weight="500" fill="#f5f5f5">Linked worktrees</text>
-    <text x="36" y="74.5" font-size="15" fill="#a4a4a4">Any coding agent, or you, adds them with</text>
-    <text x="36" y="95.5" font-size="15" fill="#a4a4a4"><tspan fill="#f5f5f5">git worktree add</tspan>. Git lists each one.</text>
-    <path d="M240 114V137" stroke="#6e6e6e" stroke-width="1.5" fill="none"/><path d="M235 136L240 144L245 136Z" fill="#6e6e6e"/>
+    <rect x="20.5" y="20.5" width="789" height="66" rx="8" fill="#0a0a0a" stroke="#2e2e2e"/>
+    <text x="36" y="48.5" font-size="17" font-weight="500" fill="#f5f5f5">Linked worktrees</text>
+    <text x="36" y="71.5" font-size="15" fill="#a4a4a4">Any coding agent, or you, adds them with <tspan fill="#f5f5f5">git worktree add</tspan>. Git lists each one.</text>
+    <path d="M415 87V107" stroke="#6e6e6e" stroke-width="1.5" fill="none"/><path d="M410 106L415 114L420 106Z" fill="#6e6e6e"/>
     <!-- 2. What starts residue: you, the Mac app, or the service -->
-    <rect x="20.5" y="144.5" width="439" height="255" rx="8" fill="#0a0a0a" stroke="#2e2e2e"/>
-    <text x="36" y="174.6" font-size="17" font-weight="500" fill="#f5f5f5">Who starts it</text>
-    <text x="36" y="198.4" font-size="15" font-weight="500" fill="#f5f5f5">scan, explain</text>
-    <text x="168" y="198.4" font-size="15" fill="#a4a4a4">you; they never delete</text>
-    <text x="36" y="219.4" font-size="15" font-weight="500" fill="#f5f5f5">remove</text>
-    <text x="168" y="219.4" font-size="15" fill="#a4a4a4">you, after you type yes</text>
-    <text x="36" y="240.4" font-size="15" font-weight="500" fill="#f5f5f5">Mac app</text>
-    <text x="168" y="240.4" font-size="15" fill="#a4a4a4">you, in its window</text>
-    <text x="36" y="261.4" font-size="15" font-weight="500" fill="#f5f5f5">watch</text>
-    <text x="168" y="261.4" font-size="15" fill="#a4a4a4">the service, on its own:</text>
-    <rect x="168.5" y="275.5" width="6" height="6" fill="none" stroke="#a4a4a4"/><text x="182" y="283.1" font-size="14" fill="#a4a4a4">work landed: its upstream</text><text x="182" y="302.1" font-size="14" fill="#a4a4a4">branch is gone, unchanged</text><text x="182" y="321.1" font-size="14" fill="#a4a4a4">for <tspan fill="#f5f5f5">--grace</tspan> (1h)</text>
-    <rect x="168.5" y="336.5" width="6" height="6" fill="none" stroke="#a4a4a4"/><text x="182" y="344.1" font-size="14" fill="#a4a4a4">disk low: free space under</text><text x="182" y="363.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">--min-free</tspan> (10%); unchanged</text><text x="182" y="382.1" font-size="14" fill="#a4a4a4">for <tspan fill="#f5f5f5">--idle</tspan> (2d), largest first</text>
-    <path d="M240 400V423" stroke="#6e6e6e" stroke-width="1.5" fill="none"/><path d="M235 422L240 430L245 422Z" fill="#6e6e6e"/>
+    <rect x="20.5" y="114.5" width="789" height="174" rx="8" fill="#0a0a0a" stroke="#2e2e2e"/>
+    <text x="36" y="142.5" font-size="17" font-weight="500" fill="#f5f5f5">Who starts it</text>
+    <text x="36" y="169.5" font-size="15" font-weight="500" fill="#f5f5f5">scan, explain</text>
+    <text x="166" y="169.5" font-size="15" fill="#a4a4a4">you; they never delete</text>
+    <text x="36" y="192.5" font-size="15" font-weight="500" fill="#f5f5f5">remove</text>
+    <text x="166" y="192.5" font-size="15" fill="#a4a4a4">you, after you type yes</text>
+    <text x="36" y="215.5" font-size="15" font-weight="500" fill="#f5f5f5">Mac app</text>
+    <text x="166" y="215.5" font-size="15" fill="#a4a4a4">you, in its window</text>
+    <text x="426" y="169.5" font-size="15" font-weight="500" fill="#f5f5f5">watch</text>
+    <text x="492" y="169.5" font-size="15" fill="#a4a4a4">the service, on its own:</text>
+    <rect x="426.5" y="185.5" width="6" height="6" fill="none" stroke="#a4a4a4"/><text x="440" y="193.1" font-size="14" fill="#a4a4a4">work landed: its upstream branch is gone,</text>
+    <text x="440" y="212.1" font-size="14" fill="#a4a4a4">unchanged for <tspan fill="#f5f5f5">--grace</tspan> (1h)</text>
+    <rect x="426.5" y="226.5" width="6" height="6" fill="none" stroke="#a4a4a4"/><text x="440" y="234.1" font-size="14" fill="#a4a4a4">disk low: free space under <tspan fill="#f5f5f5">--min-free</tspan></text>
+    <text x="440" y="253.1" font-size="14" fill="#a4a4a4">(10%); unchanged for <tspan fill="#f5f5f5">--idle</tspan> (2d),</text>
+    <text x="440" y="272.1" font-size="14" fill="#a4a4a4">largest first</text>
+    <path d="M415 289V309" stroke="#6e6e6e" stroke-width="1.5" fill="none"/><path d="M410 308L415 316L420 308Z" fill="#6e6e6e"/>
     <!-- 3. Every check, then one verdict -->
-    <rect x="20.5" y="430.5" width="439" height="439" rx="8" fill="#0a0a0a" stroke="#2e2e2e"/>
-    <text x="36" y="460.6" font-size="17" font-weight="500" fill="#f5f5f5">15 checks, then a verdict</text>
-    <text x="36" y="484.4" font-size="15" font-weight="500" fill="#f5f5f5">Git's records</text>
-    <text x="168" y="483.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">identity</tspan>, <tspan fill="#f5f5f5">locked</tspan>, <tspan fill="#f5f5f5">operation</tspan>,</text>
-    <text x="36" y="504.1" font-size="14" fill="#a4a4a4"></text>
-    <text x="168" y="504.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">private_refs</tspan>, <tspan fill="#f5f5f5">head</tspan>, <tspan fill="#f5f5f5">layout</tspan></text>
-    <text x="36" y="523.1" font-size="14" fill="#a4a4a4"></text>
-    <text x="168" y="523.1" font-size="14" fill="#a4a4a4">git worktree list, refs, Git dir</text>
-    <text x="36" y="550.5" font-size="15" font-weight="500" fill="#f5f5f5">The files</text>
-    <text x="168" y="549.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">tracked_changes</tspan>, <tspan fill="#f5f5f5">untracked</tspan>,</text>
-    <text x="36" y="570.1" font-size="14" fill="#a4a4a4"></text>
-    <text x="168" y="570.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">ignored</tspan>, <tspan fill="#f5f5f5">index_flags</tspan></text>
-    <text x="36" y="589.1" font-size="14" fill="#a4a4a4"></text>
-    <text x="168" y="589.1" font-size="14" fill="#a4a4a4">git status --ignored, ls-files</text>
-    <text x="36" y="616.5" font-size="15" font-weight="500" fill="#f5f5f5">The directory</text>
-    <text x="168" y="615.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">nested_repo</tspan>, <tspan fill="#f5f5f5">mount_point</tspan>,</text>
-    <text x="36" y="636.1" font-size="14" fill="#a4a4a4"></text>
-    <text x="168" y="636.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">contents</tspan>: one walk, no symlinks</text>
-    <text x="36" y="663.5" font-size="15" font-weight="500" fill="#f5f5f5">Use and time</text>
-    <text x="168" y="662.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">activity</tspan>: processes' open</text>
-    <text x="36" y="683.1" font-size="14" fill="#a4a4a4"></text>
-    <text x="168" y="683.1" font-size="14" fill="#a4a4a4">files and working directories</text>
-    <text x="36" y="702.1" font-size="14" fill="#a4a4a4"></text>
-    <text x="168" y="702.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">idle</tspan>, only with <tspan fill="#f5f5f5">--idle</tspan>:</text>
-    <text x="36" y="721.1" font-size="14" fill="#a4a4a4"></text>
-    <text x="168" y="721.1" font-size="14" fill="#a4a4a4">the newest change</text>
-    <rect x="36.5" y="736.5" width="95" height="51" rx="6" fill="#f5f5f5" stroke="#f5f5f5"/><text x="84" y="756.5" font-size="15" font-weight="500" text-anchor="middle" fill="#000000">candidate</text><text x="84" y="776.1" font-size="14" text-anchor="middle" fill="#000000">all passed</text><rect x="140.5" y="736.5" width="95" height="51" rx="6" fill="#131313" stroke="#303030"/><text x="188" y="756.5" font-size="15" font-weight="500" text-anchor="middle" fill="#f5f5f5">keep</text><text x="188" y="776.1" font-size="14" text-anchor="middle" fill="#a4a4a4">blocked</text><rect x="244.5" y="736.5" width="95" height="51" rx="6" fill="#131313" stroke="#303030"/><text x="292" y="756.5" font-size="15" font-weight="500" text-anchor="middle" fill="#f5f5f5">unknown</text><text x="292" y="776.1" font-size="14" text-anchor="middle" fill="#a4a4a4">unfinished</text><rect x="348.5" y="736.5" width="95" height="51" rx="6" fill="#131313" stroke="#303030"/><text x="396" y="756.5" font-size="15" font-weight="500" text-anchor="middle" fill="#f5f5f5">stale</text><text x="396" y="776.1" font-size="14" text-anchor="middle" fill="#a4a4a4">gone</text>
-    <text x="36" y="814.1" font-size="14" fill="#a4a4a4">keep, unknown and stale stay where they are,</text>
-    <text x="36" y="833.1" font-size="14" fill="#a4a4a4">each with the check that kept it. scan and</text>
-    <text x="36" y="852.1" font-size="14" fill="#a4a4a4">explain stop here, with the report.</text>
-    <path d="M84 870V903" stroke="#6e6e6e" stroke-width="1.5" fill="none"/><path d="M79 902L84 910L89 902Z" fill="#6e6e6e"/>
-    <text x="98" y="892.1" font-size="14" fill="#8a8a8a">a candidate, for remove or watch</text>
+    <rect x="20.5" y="316.5" width="789" height="327" rx="8" fill="#0a0a0a" stroke="#2e2e2e"/>
+    <text x="36" y="344.5" font-size="17" font-weight="500" fill="#f5f5f5">15 checks, then a verdict</text>
+    <text x="36" y="370.5" font-size="15" font-weight="500" fill="#f5f5f5">Git's records</text>
+    <text x="36" y="390.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">identity</tspan>, <tspan fill="#f5f5f5">locked</tspan>, <tspan fill="#f5f5f5">operation</tspan>,</text>
+    <text x="36" y="409.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">private_refs</tspan>, <tspan fill="#f5f5f5">head</tspan>, <tspan fill="#f5f5f5">layout</tspan></text>
+    <text x="36" y="428.1" font-size="14" fill="#a4a4a4">git worktree list, refs, Git dir</text>
+    <text x="36" y="456.5" font-size="15" font-weight="500" fill="#f5f5f5">The files</text>
+    <text x="36" y="476.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">tracked_changes</tspan>, <tspan fill="#f5f5f5">untracked</tspan>,</text>
+    <text x="36" y="495.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">ignored</tspan>, <tspan fill="#f5f5f5">index_flags</tspan></text>
+    <text x="36" y="514.1" font-size="14" fill="#a4a4a4">git status --ignored, ls-files</text>
+    <text x="432" y="370.5" font-size="15" font-weight="500" fill="#f5f5f5">The directory</text>
+    <text x="432" y="390.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">nested_repo</tspan>, <tspan fill="#f5f5f5">mount_point</tspan>, <tspan fill="#f5f5f5">contents</tspan>:</text>
+    <text x="432" y="409.1" font-size="14" fill="#a4a4a4">one walk, no symlinks</text>
+    <text x="432" y="456.5" font-size="15" font-weight="500" fill="#f5f5f5">Use and time</text>
+    <text x="432" y="476.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">activity</tspan>: processes' open files and</text>
+    <text x="432" y="495.1" font-size="14" fill="#a4a4a4">working directories</text>
+    <text x="432" y="514.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">idle</tspan>, only with <tspan fill="#f5f5f5">--idle</tspan>: the newest change</text>
+    <rect x="36.5" y="532.5" width="181" height="51" rx="6" fill="#f5f5f5" stroke="#f5f5f5"/><text x="127" y="552.5" font-size="15" font-weight="500" text-anchor="middle" fill="#000000">candidate</text><text x="127" y="572.1" font-size="14" text-anchor="middle" fill="#000000">all passed</text><rect x="228.5" y="532.5" width="181" height="51" rx="6" fill="#131313" stroke="#303030"/><text x="319" y="552.5" font-size="15" font-weight="500" text-anchor="middle" fill="#f5f5f5">keep</text><text x="319" y="572.1" font-size="14" text-anchor="middle" fill="#a4a4a4">blocked</text><rect x="420.5" y="532.5" width="181" height="51" rx="6" fill="#131313" stroke="#303030"/><text x="511" y="552.5" font-size="15" font-weight="500" text-anchor="middle" fill="#f5f5f5">unknown</text><text x="511" y="572.1" font-size="14" text-anchor="middle" fill="#a4a4a4">unfinished</text><rect x="612.5" y="532.5" width="181" height="51" rx="6" fill="#131313" stroke="#303030"/><text x="703" y="552.5" font-size="15" font-weight="500" text-anchor="middle" fill="#f5f5f5">stale</text><text x="703" y="572.1" font-size="14" text-anchor="middle" fill="#a4a4a4">gone</text>
+    <text x="36" y="608.1" font-size="14" fill="#a4a4a4">keep, unknown and stale stay where they are, each with the check that kept it.</text>
+    <text x="36" y="627.1" font-size="14" fill="#a4a4a4">scan and explain stop here, with the report.</text>
+    <path d="M127 644V673" stroke="#6e6e6e" stroke-width="1.5" fill="none"/><path d="M122 672L127 680L132 672Z" fill="#6e6e6e"/>
+    <text x="141" y="663.5" font-size="14" fill="#8a8a8a">a candidate, for remove or watch</text>
     <!-- 4. A removal, in order -->
-    <rect x="20.5" y="910.5" width="439" height="354" rx="8" fill="#0a0a0a" stroke="#2e2e2e"/>
-    <text x="36" y="940.6" font-size="17" font-weight="500" fill="#f5f5f5">Removal, one candidate at a time</text>
-    <text x="36" y="964.5" font-size="15" fill="#8a8a8a">1</text><text x="54" y="964.5" font-size="15" fill="#a4a4a4">check again; compare with the plan</text>
-    <rect x="36.5" y="980.5" width="197" height="223" rx="6" fill="#131313" stroke="#303030"/><rect x="246.5" y="980.5" width="197" height="223" rx="6" fill="#131313" stroke="#303030"/><text x="46" y="1007.5" font-size="15" font-weight="500" fill="#f5f5f5">Delete</text><text x="256" y="1007.5" font-size="15" font-weight="500" fill="#f5f5f5">Trash</text><text x="46" y="1027.1" font-size="14" fill="#a4a4a4">by default, and</text><text x="256" y="1027.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">--trash</tspan>, <tspan fill="#f5f5f5">--idle</tspan>,</text><text x="46" y="1046.1" font-size="14" fill="#a4a4a4">for watch</text><text x="256" y="1046.1" font-size="14" fill="#a4a4a4">the Mac app</text><text x="46" y="1073.1" font-size="14" fill="#8a8a8a">2</text><text x="62" y="1073.1" font-size="14" fill="#a4a4a4">move aside under a</text><text x="62" y="1092.1" font-size="14" fill="#a4a4a4">hidden name; lock</text><text x="256" y="1073.1" font-size="14" fill="#8a8a8a">2</text><text x="272" y="1073.1" font-size="14" fill="#a4a4a4">move into the</text><text x="272" y="1092.1" font-size="14" fill="#a4a4a4">trash; lock</text><text x="46" y="1111.1" font-size="14" fill="#8a8a8a">3</text><text x="62" y="1111.1" font-size="14" fill="#a4a4a4">write its removal</text><text x="62" y="1130.1" font-size="14" fill="#a4a4a4">record and refs</text><text x="256" y="1111.1" font-size="14" fill="#8a8a8a">3</text><text x="272" y="1111.1" font-size="14" fill="#a4a4a4">check again</text><text x="272" y="1130.1" font-size="14" fill="#f5f5f5">kept whole, locked;</text><text x="272" y="1149.1" font-size="14" fill="#a4a4a4">frees no disk until</text><text x="272" y="1168.1" font-size="14" fill="#a4a4a4">it is purged</text><text x="46" y="1149.1" font-size="14" fill="#8a8a8a">4</text><text x="62" y="1149.1" font-size="14" fill="#a4a4a4">check again</text><text x="46" y="1168.1" font-size="14" fill="#8a8a8a">5</text><text x="62" y="1168.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">git worktree remove</tspan></text><text x="62" y="1187.1" font-size="14" fill="#a4a4a4">never <tspan fill="#f5f5f5">--force</tspan></text>
-    <text x="36" y="1228.1" font-size="14" fill="#a4a4a4">A failed check, or any change: it moves</text>
-    <text x="36" y="1247.1" font-size="14" fill="#a4a4a4">back to its path and stays.</text>
+    <rect x="20.5" y="680.5" width="789" height="240" rx="8" fill="#0a0a0a" stroke="#2e2e2e"/>
+    <text x="36" y="708.5" font-size="17" font-weight="500" fill="#f5f5f5">Removal, one candidate at a time</text>
+    <text x="36" y="732.5" font-size="15" fill="#8a8a8a">1</text><text x="54" y="732.5" font-size="15" fill="#a4a4a4">check again; compare with the plan</text>
+    <rect x="36.5" y="748.5" width="371" height="132" rx="6" fill="#131313" stroke="#303030"/>
+    <rect x="422.5" y="748.5" width="371" height="132" rx="6" fill="#131313" stroke="#303030"/>
+    <text x="48" y="774.5" font-size="15" font-weight="500" fill="#f5f5f5">Delete</text>
+    <text x="120" y="774.1" font-size="14" fill="#a4a4a4">by default, and for watch</text>
+    <text x="48" y="800.1" font-size="14" fill="#8a8a8a">2</text><text x="64" y="800.1" font-size="14" fill="#a4a4a4">move aside under a hidden name; lock</text>
+    <text x="48" y="821.1" font-size="14" fill="#8a8a8a">3</text><text x="64" y="821.1" font-size="14" fill="#a4a4a4">write its removal record and refs</text>
+    <text x="48" y="842.1" font-size="14" fill="#8a8a8a">4</text><text x="64" y="842.1" font-size="14" fill="#a4a4a4">check again</text>
+    <text x="48" y="863.1" font-size="14" fill="#8a8a8a">5</text><text x="64" y="863.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">git worktree remove</tspan>, never <tspan fill="#f5f5f5">--force</tspan></text>
+    <text x="434" y="774.5" font-size="15" font-weight="500" fill="#f5f5f5">Trash</text>
+    <text x="498" y="774.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">--trash</tspan>, <tspan fill="#f5f5f5">--idle</tspan>, the Mac app</text>
+    <text x="434" y="800.1" font-size="14" fill="#8a8a8a">2</text><text x="450" y="800.1" font-size="14" fill="#a4a4a4">move into the trash; lock</text>
+    <text x="434" y="821.1" font-size="14" fill="#8a8a8a">3</text><text x="450" y="821.1" font-size="14" fill="#a4a4a4">check again</text>
+    <text x="450" y="842.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">kept whole, locked;</tspan> frees no disk</text>
+    <text x="450" y="863.1" font-size="14" fill="#a4a4a4">until it is purged</text>
+    <text x="36" y="904.1" font-size="14" fill="#a4a4a4">A failed check, or any change: it moves back to its path and stays.</text>
     <!-- 5. What comes back, and for how long -->
-    <path d="M135 1265V1288" stroke="#6e6e6e" stroke-width="1.5" fill="none"/><path d="M130 1287L135 1295L140 1287Z" fill="#6e6e6e"/>
-    <path d="M345 1265V1288" stroke="#6e6e6e" stroke-width="1.5" fill="none"/><path d="M340 1287L345 1295L350 1287Z" fill="#6e6e6e"/>
-    <rect x="20.5" y="1295.5" width="205" height="191" rx="8" fill="#0a0a0a" stroke="#2e2e2e"/>
-    <text x="34" y="1323.5" font-size="15" font-weight="500" fill="#f5f5f5">Removal record</text>
-    <text x="34" y="1346.5" font-size="15" font-weight="500" fill="#f5f5f5">for 30 days</text>
-    <text x="34" y="1366.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">--keep-removed</tspan></text>
-    <text x="34" y="1393.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">residue restore</tspan></text>
-    <text x="34" y="1412.1" font-size="14" fill="#a4a4a4">recreates it at its</text>
-    <text x="34" y="1431.1" font-size="14" fill="#a4a4a4">path, on its branch</text>
-    <text x="34" y="1450.1" font-size="14" fill="#a4a4a4">and HEAD, without</text>
-    <text x="34" y="1469.1" font-size="14" fill="#a4a4a4">its ignored files</text>
-    <rect x="254.5" y="1295.5" width="205" height="191" rx="8" fill="#0a0a0a" stroke="#2e2e2e"/>
-    <text x="268" y="1323.5" font-size="15" font-weight="500" fill="#f5f5f5">Trash entry</text>
-    <text x="268" y="1346.5" font-size="15" font-weight="500" fill="#f5f5f5">for 7 days</text>
-    <text x="268" y="1366.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">--keep-trash</tspan></text>
-    <text x="268" y="1393.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">residue restore</tspan></text>
-    <text x="268" y="1412.1" font-size="14" fill="#a4a4a4">puts it back whole,</text>
-    <text x="268" y="1431.1" font-size="14" fill="#a4a4a4">every file in it.</text>
-    <text x="268" y="1450.1" font-size="14" fill="#a4a4a4">Then it is purged</text>
-    <text x="268" y="1469.1" font-size="14" fill="#a4a4a4">into a removal record</text>
-    <path d="M254 1464.5H233" stroke="#6e6e6e" stroke-width="1.5" fill="none"/><path d="M234 1459.5L226 1464.5L234 1469.5Z" fill="#6e6e6e"/>
-    <text x="20" y="1513.1" font-size="14" fill="#a4a4a4">residue never deletes a branch, commit or stash.</text>
+    <path d="M208 921V941" stroke="#6e6e6e" stroke-width="1.5" fill="none"/><path d="M203 940L208 948L213 940Z" fill="#6e6e6e"/>
+    <path d="M622 921V941" stroke="#6e6e6e" stroke-width="1.5" fill="none"/><path d="M617 940L622 948L627 940Z" fill="#6e6e6e"/>
+    <rect x="20.5" y="948.5" width="376" height="128" rx="8" fill="#0a0a0a" stroke="#2e2e2e"/>
+    <text x="36" y="975.5" font-size="15" font-weight="500" fill="#f5f5f5">Removal record for 30 days</text>
+    <text x="36" y="996.1" font-size="14" fill="#f5f5f5">--keep-removed</text>
+    <text x="36" y="1021.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">residue restore</tspan> recreates it at its</text>
+    <text x="36" y="1040.1" font-size="14" fill="#a4a4a4">path, on its branch and HEAD, without</text>
+    <text x="36" y="1059.1" font-size="14" fill="#a4a4a4">its ignored files</text>
+    <rect x="433.5" y="948.5" width="376" height="128" rx="8" fill="#0a0a0a" stroke="#2e2e2e"/>
+    <text x="449" y="975.5" font-size="15" font-weight="500" fill="#f5f5f5">Trash entry for 7 days</text>
+    <text x="449" y="996.1" font-size="14" fill="#f5f5f5">--keep-trash</text>
+    <text x="449" y="1021.1" font-size="14" fill="#a4a4a4"><tspan fill="#f5f5f5">residue restore</tspan> puts it back whole,</text>
+    <text x="449" y="1040.1" font-size="14" fill="#a4a4a4">every file in it. Then it is purged</text>
+    <text x="449" y="1059.1" font-size="14" fill="#a4a4a4">into a removal record</text>
+    <path d="M433 1054.5H404" stroke="#6e6e6e" stroke-width="1.5" fill="none"/><path d="M405 1049.5L397 1054.5L405 1059.5Z" fill="#6e6e6e"/>
+    <text x="20" y="1101.1" font-size="14" fill="#a4a4a4">residue never deletes a branch, commit or stash.</text>
     <!-- 6. What residue measures -->
-    <rect x="20.5" y="1540.5" width="439" height="114" rx="8" fill="#0a0a0a" stroke="#2e2e2e"/>
-    <text x="36" y="1570.6" font-size="17" font-weight="500" fill="#f5f5f5">residue stats</text>
-    <text x="36" y="1594.5" font-size="15" fill="#a4a4a4">A local ledger.jsonl notes every deletion,</text>
-    <text x="36" y="1615.5" font-size="15" fill="#a4a4a4">trash move and restore. It never decides</text>
-    <text x="36" y="1636.5" font-size="15" fill="#a4a4a4">a removal, and never leaves the machine.</text>
+    <rect x="20.5" y="1120.5" width="789" height="84" rx="8" fill="#0a0a0a" stroke="#2e2e2e"/>
+    <text x="36" y="1148.5" font-size="17" font-weight="500" fill="#f5f5f5">residue stats</text>
+    <text x="36" y="1171.5" font-size="15" fill="#a4a4a4">A local ledger.jsonl notes every deletion, trash move and restore.</text>
+    <text x="36" y="1191.5" font-size="15" fill="#a4a4a4">It never decides a removal, and never leaves the machine.</text>
   </g>
 </svg>

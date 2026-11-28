@@ -667,10 +667,9 @@ pre code::before {
   color: var(--muted);
 }
 
-/* Shown at its drawn size, 480 by 1675, so its smallest labels stay at 14 px;
-   a narrower column scales it down. */
+/* Full width of the prose column; drawn 830 by 1225 with no text under 14 px. */
 .diagram {
-  inline-size: 30rem;
+  inline-size: 100%;
   margin-block-start: 1.5rem;
 }
 
